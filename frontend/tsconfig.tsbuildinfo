@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/bombcard.tsx","./src/lib/api.ts","./src/lib/samples.ts","./src/lib/types.ts","./src/pages/dashboard.tsx","./src/pages/evaluation.tsx","./src/pages/scan.tsx"],"version":"5.9.3"}

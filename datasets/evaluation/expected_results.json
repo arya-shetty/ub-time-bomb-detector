@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Signed overflow guard folded to true",
+    "filename": "01_signed_overflow.c",
+    "reference": "CWE-190 / GCC PR30475 (x+1>x folded at -O2)",
+    "expected_category": "signed_integer_overflow",
+    "expected_line": 19,
+    "severity": "critical",
+    "description": "can_increment()'s 'x + 1 > x' guard folds to a constant return at -O2; the overflow check is removed."
+  },
+  {
+    "id": 2,
+    "name": "Null check eliminated after dereference",
+    "filename": "02_null_deref.c",
+    "reference": "CWE-476 / CERT C EXP34-C / Linux CVE-2011-1078 class",
+    "expected_category": "null_pointer_dereference",
+    "expected_line": 21,
+    "severity": "critical",
+    "description": "cfg is dereferenced before the NULL check; GVN/SimplifyCFG delete the guard at -O2."
+  },
+  {
+    "id": 3,
+    "name": "Strict aliasing type-pun (fast inverse sqrt)",
+    "filename": "03_strict_aliasing.c",
+    "reference": "CWE-843 / Quake III fast_rsqrt; recurring glibc/OpenSSL class",
+    "expected_category": "strict_aliasing_violation",
+    "expected_line": 20,
+    "severity": "critical",
+    "description": "float storage read through a long* violates strict aliasing; TBAA may reorder/cache the load at -O2."
+  },
+  {
+    "id": 4,
+    "name": "Uninitialized authorization result",
+    "filename": "04_uninitialized.c",
+    "reference": "CWE-457 / CVE-2014-0977 class",
+    "expected_category": "uninitialized_variable",
+    "expected_line": 19,
+    "severity": "critical",
+    "description": "granted is only assigned on one path; on the else path it is returned uninitialized (undef at -O2)."
+  },
+  {
+    "id": 5,
+    "name": "Shift by header-controlled amount",
+    "filename": "05_shift_overflow.c",
+    "reference": "CWE-190 (shift) / FFmpeg CVE-2016-10190 class",
+    "expected_category": "shift_overflow",
+    "expected_line": 25,
+    "severity": "high",
+    "description": "value << shift where shift comes from input and may reach/exceed the type width (UB -> poison)."
+  }
+]
